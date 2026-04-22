@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Escala de 24 Horas de Oração</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="brand">
+          <div class="brand__title">Escala de 24 Horas de Oração</div>
+          <div class="brand__subtitle">23/04/2026 18:00 → 24/04/2026 18:00 • Turnos de 30 minutos</div>
+        </div>
+        <div class="header__actions">
+          <button id="btn-copy-link" class="btn btn--ghost" type="button">Copiar link</button>
+          <button id="btn-copy" class="btn btn--ghost" type="button">Copiar para WhatsApp</button>
+          <button id="btn-admin" class="btn btn--primary" type="button">Admin</button>
+        </div>
+      </header>
+ 
+      <section class="notice">
+        <div class="notice__text">Escolha um horário, clique nele, digite seu nome e confirme sua participação.</div>
+      </section>
+ 
+      <section class="panel">
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__label">Total de horários</div>
+            <div id="stat-total-turnos" class="stat__value">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Livres</div>
+            <div id="stat-livres" class="stat__value stat__value--free">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Ocupados</div>
+            <div id="stat-ocupados" class="stat__value stat__value--busy">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Total de pessoas</div>
+            <div id="stat-total-pessoas" class="stat__value">—</div>
+          </div>
+        </div>
+ 
+        <div class="controls">
+          <div class="control control--grow">
+            <label class="control__label" for="search">Buscar por nome</label>
+            <input id="search" class="input" type="search" placeholder="Digite um nome…" autocomplete="off" />
+          </div>
+          <div class="control">
+            <label class="control__label" for="filter">Filtro</label>
+            <select id="filter" class="select">
+              <option value="all">Todos</option>
+              <option value="free">Apenas livres</option>
+              <option value="busy">Apenas ocupados</option>
+            </select>
+          </div>
+        </div>
+ 
+        <div id="statusbar" class="statusbar" aria-live="polite"></div>
+      </section>
+ 
+      <main>
+        <div id="grid" class="grid" aria-busy="true"></div>
+      </main>
+    </div>
+ 
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal__header">
+          <div id="modal-title" class="modal__title">Entrar neste horário</div>
+          <button id="modal-close" class="btn btn--icon" type="button" aria-label="Fechar">×</button>
+        </div>
+        <div class="modal__body">
+          <form id="form-inscricao" class="form">
+            <div class="control">
+              <label class="control__label" for="nome">Nome completo</label>
+              <input id="nome" class="input" type="text" inputmode="text" autocomplete="name" placeholder="Ex.: Maria Aparecida" />
+              <div id="nome-help" class="help"></div>
+            </div>
+            <div class="modal__footer">
+              <button id="btn-confirmar" class="btn btn--primary" type="submit">Confirmar</button>
+              <button id="btn-cancelar" class="btn btn--ghost" type="button">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+ 
+    <div id="admin-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal__header">
+          <div class="modal__title">Administração</div>
+          <button id="admin-close" class="btn btn--icon" type="button" aria-label="Fechar">×</button>
+        </div>
+        <div class="modal__body">
+          <div id="admin-state" class="admin-state"></div>
+          <form id="form-admin-login" class="form">
+            <div class="control">
+              <label class="control__label" for="admin-email">E-mail (admin)</label>
+              <input id="admin-email" class="input" type="email" autocomplete="email" placeholder="admin@exemplo.com" />
+            </div>
+            <div class="control">
+              <label class="control__label" for="admin-pass">Senha</label>
+              <input id="admin-pass" class="input" type="password" autocomplete="current-password" placeholder="••••••••" />
+            </div>
+            <div class="modal__footer">
+              <button id="btn-admin-login" class="btn btn--primary" type="submit">Entrar</button>
+              <button id="btn-admin-logout" class="btn btn--ghost" type="button">Sair</button>
+            </div>
+          </form>
+ 
+          <div class="admin-actions">
+            <button id="btn-reset" class="btn btn--danger" type="button">Redefinir toda a escala</button>
+            <div class="help">
+              Ações admin aparecem em cada card quando você estiver logado.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
